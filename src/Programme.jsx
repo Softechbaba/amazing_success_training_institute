@@ -10,7 +10,7 @@ export default function Programme({ p }) {
   return (
     <>
       <section className={'p-hero ' + p.media}>
-        <div className="p-scene">{p.media === 'turbine' ? <Loop name="turbine" label="A jet engine with navy blades and a golden core, turning" /> : <Frames name={p.media} play focus={[0.5, 0.5]} phone={{ focus: focus[p.media] }} label="" />}</div>
+        <div className="p-scene">{p.media === 'turbine' ? <Loop name="turbine" label="A jet engine with blue blades and a red core, turning" /> : <Frames name={p.media} play focus={[0.5, 0.5]} phone={{ focus: focus[p.media] }} label="" />}</div>
         <div className="wrap"><Rise as="h1" now>{p.title}</Rise><p>{p.lead}</p><Btn href="#contact">{p.cta}</Btn></div>
       </section>
       <section className="p-body wrap">

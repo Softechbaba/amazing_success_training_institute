@@ -16,10 +16,16 @@ export function Founder({ full = false }) {
   return (
     <>
       <Stage id="founder" className="naz" length={3}>
-        <Frames name="nazariya" focus={[0.5, 0.5]} until={0.8} phone={{ fit: 1.04, y: 0.55, sky: ['#e6eaed', '#eaecee'] }} label="Scattered navy, red and gold fragments. As the viewpoint moves they line up and spell the word Nazariya." />
+        <Frames name="nazariya" focus={[0.5, 0.5]} until={0.8} phone={{ fit: 1.04, y: 0.55, sky: ['#e6eaed', '#eaecee'] }} label="Scattered blue and red fragments. As the viewpoint moves they line up and spell the word Nazariya." />
         <div className="wrap over"><Rise>Change your nazariya. Change your life.</Rise><p>Nazariya means perspective. Nothing here moves except where you stand.</p></div>
       </Stage>
       <section className="founder">
+        <div className="wrap">
+          <Stagger className="np" y={36} each={0.15}>
+            <img src="media/nazariya-purush-logo.webp" alt="Nazariya Purush logo" width="622" height="432" />
+            <blockquote lang="hi"><span className="ph">“अपना <b>नज़रिया</b> बदलें,</span> <span className="ph"><b>अच्छा</b> बोलें,</span> <span className="ph"><b>अच्छा</b> सुनें,</span> <span className="ph"><b>अच्छा</b> देखें”<sup>©</sup></span></blockquote>
+          </Stagger>
+        </div>
         <div className="wrap founder-g">
           <div className="founder-h">
             {C.FOUNDER_PHOTO && <img src={C.FOUNDER_PHOTO} alt="Dr. Satya Prakash Gupta" />}

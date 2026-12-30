@@ -7,7 +7,7 @@ import { Founder } from './About.jsx'
 import * as C from './content.js'
 
 // colours the pictures fade into on tall phone screens: [sky, ground]
-const PHONE_SKY = { tower: ['#afbfd3', '#b4bfcc'], door: ['#c0cad8', '#abb8c7'], rain: ['#d4dce5', '#a6aeb7'], network: ['#dde1e7', '#dde1e6'] }
+const PHONE_SKY = { tower: ['#afbfd3', '#b4bfcc'], door: ['#c0cad8', '#abb8c7'], rain: ['#d4dce5', '#8c99b5'], network: ['#dde1e7', '#dde1e6'] }
 const [estate, network, corporate, individual] = C.programmes
 
 function Hero() {
@@ -20,7 +20,7 @@ function Hero() {
   })
   return (
     <section className="hero" ref={ref} id="top">
-      <div className="hero-scene"><Loop name="hero" label="Golden rain falling on a crowd of white figures standing in water. One of them has turned to gold." /></div>
+      <div className="hero-scene"><Loop name="hero" label="Blue rain falling on a crowd of white figures standing in water. One of them has turned blue and wears a red tie." /></div>
       <div className="hero-copy wrap">
         <Rise as="h1" now delay={0.15}>Your business doesn’t need more salespeople. It needs more rainmakers.</Rise>
         <div className="hero-side">
@@ -61,7 +61,7 @@ function Estate() {
   const on = (p) => { const li = list.current?.children; if (li) for (let i = 0; i < li.length; i++) { const k = p * 1.16 * li.length - 0.6; li[i].classList.toggle('on', k > i); li[i].classList.toggle('old', k > i + 5) } }
   return (
     <Stage className="estate" length={3.4} onProgress={on}>
-      <Frames name="tower" focus={[0.5, 0.5]} until={0.86} phone={{ focus: [0.67, 0.5], fit: 2.15, max: 0.63, y: 1, sky: PHONE_SKY.tower }} label="A residential tower assembling itself floor by floor, with one golden floor near the top" />
+      <Frames name="tower" focus={[0.5, 0.5]} until={0.86} phone={{ focus: [0.67, 0.5], fit: 2.15, max: 0.63, y: 1, sky: PHONE_SKY.tower }} label="A residential tower assembling itself floor by floor, with one red floor near the top" />
       <div className="wrap over">
         <div className="over-t"><Rise>{estate.title}</Rise><p>{estate.lead}</p><Btn href="#real-estate">See the real estate programme</Btn></div>
         <ol ref={list} className="floors" aria-label="Programme topics, building up floor by floor">{estate.topics.map((t) => <li key={t}>{t}</li>)}</ol>
@@ -73,7 +73,7 @@ function Estate() {
 function Network() {
   return (
     <Stage className="network" length={3}>
-      <Frames name="network" focus={[0.5, 0.5]} until={0.88} phone={{ focus: [0.6, 0.5], fit: 1.5, y: 0.86, sky: PHONE_SKY.network }} label="One golden leader branching into a network of leaders, level by level" />
+      <Frames name="network" focus={[0.5, 0.5]} until={0.88} phone={{ focus: [0.6, 0.5], fit: 1.5, y: 0.86, sky: PHONE_SKY.network }} label="One leader in a red tie branching into a network of leaders, level by level" />
       <div className="wrap over"><div className="over-t"><Rise>{network.title}</Rise><p>{network.body}</p><Btn href="#network-marketing">See the network marketing programme</Btn></div></div>
     </Stage>
   )
@@ -90,7 +90,7 @@ function Corporate() {
   })
   return (
     <section className="corp" ref={ref}>
-      <div className="engine"><Loop name="turbine" videoRef={v} label="A jet engine with navy blades and a golden core, turning" /></div>
+      <div className="engine"><Loop name="turbine" videoRef={v} label="A jet engine with blue blades and a red core, turning" /></div>
       <div className="wrap corp-c">
         <Rise>{corporate.title}</Rise>
         <p>{corporate.lead}</p>
@@ -104,7 +104,7 @@ function Corporate() {
 function Individual() {
   return (
     <Stage className="person" length={2.4}>
-      <Frames name="door" focus={[0.5, 0.5]} until={0.9} phone={{ focus: [0.64, 0.5], fit: 2.15, max: 0.63, y: 1, sky: PHONE_SKY.door }} label="A figure climbing a white staircase towards a red door that opens into golden light" />
+      <Frames name="door" focus={[0.5, 0.5]} until={0.9} phone={{ focus: [0.64, 0.5], fit: 2.15, max: 0.63, y: 1, sky: PHONE_SKY.door }} label="A figure climbing a white staircase towards a red door that opens into bright light" />
       <div className="wrap over"><div className="over-t"><Rise>{individual.title}</Rise><p>{individual.lead}</p><Btn href="#individual">Explore individual coaching</Btn></div></div>
     </Stage>
   )
@@ -153,7 +153,7 @@ function Rainmaker() {
   return (
     <>
       <Stage id="rainmaker" className="rain" length={3.2}>
-        <Frames name="rain" focus={[0.5, 0.5]} until={0.92} phone={{ focus: [0.5, 0.6], fit: 2.7, y: 1, sky: PHONE_SKY.rain }} label="Golden rain sweeps over the crowd and every white figure turns to gold" />
+        <Frames name="rain" focus={[0.5, 0.5]} until={0.92} phone={{ focus: [0.5, 0.6], fit: 2.7, y: 1, sky: PHONE_SKY.rain }} label="Rain sweeps over the crowd and every white figure turns blue and gains a red tie" />
         <div className="wrap over"><Rise>{R.title}</Rise></div>
       </Stage>
       <section className="rain-b">
