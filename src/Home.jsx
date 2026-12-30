@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react'
-import { gsap, ScrollTrigger, Ink, Rise, Stage, Stagger, useMotion } from './motion.jsx'
+import { useEffect, useRef, useState } from 'react'
+import { calm, gsap, ScrollTrigger, Ink, Rise, Stage, Stagger, useMotion } from './motion.jsx'
 import Frames, { Loop } from './Frames.jsx'
 import Dots from './Dots.jsx'
 import { Arrow, Btn } from './Chrome.jsx'
@@ -10,23 +10,50 @@ import * as C from './content.js'
 const PHONE_SKY = { tower: ['#afbfd3', '#b4bfcc'], door: ['#c0cad8', '#abb8c7'], rain: ['#d4dce5', '#8c99b5'], network: ['#dde1e7', '#dde1e6'] }
 const [estate, network, corporate, individual] = C.programmes
 
+/** The opening film plays once (the chart grows), then hands over to a seamless loop. */
+function HallFilm() {
+  const intro = useRef(null), loop = useRef(null)
+  const [live, setLive] = useState(calm)
+  useEffect(() => {
+    if (calm()) return
+    const a = intro.current, b = loop.current
+    a.muted = b.muted = true
+    let onLoop = false
+    const swap = () => { if (onLoop) return; onLoop = true; b.play().catch(() => {}); setLive(true) }
+    a.addEventListener('ended', swap); a.addEventListener('error', swap)
+    a.play().catch(swap)
+    const io = new IntersectionObserver(([e]) => { const v = onLoop ? b : a; e.isIntersecting ? v.play().catch(() => {}) : v.pause() }); io.observe(a.parentNode)
+    return () => { io.disconnect(); a.removeEventListener('ended', swap); a.removeEventListener('error', swap) }
+  }, [])
+  return (
+    <div className="film" role="img" aria-label="A sales training hall. A trainer in a red tie stands on stage beside white and red towers that form a rising sales chart, in front of a full audience.">
+      <video ref={loop} className="loop" src="media/hall-loop.mp4" poster="media/hall.webp" muted loop playsInline preload="auto" aria-hidden="true" />
+      <video ref={intro} className={'loop intro' + (live ? ' done' : '')} src="media/hall-intro.mp4" poster="media/hall-start.webp" muted playsInline preload="auto" aria-hidden="true" />
+    </div>
+  )
+}
+
 function Hero() {
   const ref = useMotion((el) => {
     const q = gsap.utils.selector(el)
-    gsap.from(q('.hero-side > *'), { y: 30, opacity: 0, duration: 1, stagger: 0.12, delay: 0.7, ease: 'power3.out' })
-    gsap.from(q('.loop'), { scale: 1.12, duration: 2.4, ease: 'power3.out' })
-    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true } })
-    tl.to(q('.hero-scene'), { yPercent: 12, scale: 1.08, ease: 'none' }, 0).to(q('.hero-copy'), { yPercent: -22, ease: 'none' }, 0)
+    gsap.from(q('.hero-copy > :not(h1)'), { y: 30, opacity: 0, duration: 1, stagger: 0.12, delay: 0.7, ease: 'power3.out' })
+    gsap.from(q('.hero-facts > *'), { y: 26, opacity: 0, duration: 0.9, stagger: 0.1, delay: 1.1, ease: 'power3.out' })
+    gsap.to(q('.film'), { yPercent: 7, scale: 1.06, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true } })
   })
+  const [years, companies, people] = C.proof
   return (
     <section className="hero" ref={ref} id="top">
-      <div className="hero-scene"><Loop name="hero" label="Blue rain falling on a crowd of white figures standing in water. One of them has turned blue and wears a red tie." /></div>
-      <div className="hero-copy wrap">
-        <Rise as="h1" now delay={0.15}>Your business doesn’t need more salespeople. It needs more rainmakers.</Rise>
-        <div className="hero-side">
-          <p>We transform ordinary sales teams into high-performing, revenue-generating teams through world-class sales training, behavioural psychology and high-ticket sales mastery.</p>
+      <div className="hero-main">
+        <HallFilm />
+        <div className="hero-copy">
+          <Rise as="h1" now delay={0.15}>We turn sales teams into rainmakers.</Rise>
+          <p>High-ticket sales training for real estate companies, network marketing organisations and corporate teams that want more revenue from every salesperson.</p>
           <div className="btns"><Btn href="#contact">Book a sales strategy session</Btn><Btn href="#programmes" kind="ghost">Explore programmes</Btn></div>
         </div>
+      </div>
+      <div className="hero-facts">
+        <a href="#about"><b>Dr. Satya Prakash Gupta</b><span>Founder and CMD, Nazariya Purush</span></a>
+        {[[years, 'years of real estate training'], [companies, 'real estate companies trained'], [people, 'people trained online in 15 days']].map(([[n, plus], t]) => <p key={t}><b>{n.toLocaleString('en-IN')}{plus}</b><span>{t}</span></p>)}
       </div>
     </section>
   )
@@ -37,7 +64,7 @@ function Difference() {
     <section className="diff wrap">
       <Rise>We don’t deliver training. We engineer sales performance.</Rise>
       <div className="diff-b">
-        <Ink>Most organisations invest in products, infrastructure, technology, marketing and manpower. But how much do they invest in the knowledge, psychology, confidence and selling capability of the people responsible for generating their revenue?</Ink>
+        <Ink>Your business doesn’t need more salespeople. It needs more rainmakers. Most organisations invest in products, infrastructure, technology, marketing and manpower. But how much do they invest in the knowledge, psychology, confidence and selling capability of the people responsible for generating their revenue?</Ink>
         <Stagger as="ul" className="rows">{C.outcomes.map((o) => <li key={o}><span>{o}</span></li>)}</Stagger>
       </div>
     </section>
