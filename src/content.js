@@ -17,13 +17,13 @@ export const programmes = [
     cta: 'Transform your real estate sales team', industry: 'Real estate',
   },
   {
-    slug: 'network-marketing', nav: 'Network marketing', media: 'network', name: 'MLM and network marketing sales mastery',
-    title: 'Build leaders. Develop duplication. Create high-performance sales networks.',
-    lead: 'Network marketing is a people-driven business. Sustainable growth requires more than enthusiasm. It requires communication, leadership, product knowledge, ethical persuasion, customer trust and the ability to develop independent leaders.',
-    body: 'Our programmes help network marketing organisations build confident, capable and performance-oriented teams.',
-    topics: ['Psychology of network marketing', 'Product storytelling and value communication', 'Relationship-based selling', 'Prospecting and lead generation', 'Opportunity presentation mastery', 'Ethical influence and persuasion', 'Objection handling and follow-up systems', 'Personal branding and social selling', 'Group presentation and audience engagement', 'Leadership development and team duplication', 'Distributor activation and retention', 'Sales confidence and performance mindset'],
-    who: 'MLM companies, direct-selling organisations, network marketing leaders, distributors, field sales teams and independent business builders.',
-    cta: 'Build your next generation of network leaders', industry: 'MLM / network marketing',
+    slug: 'direct-selling', nav: 'Direct selling', media: 'network', name: 'Direct selling mastery',
+    title: 'Build leaders. Develop duplication. Create high-performance sales teams.',
+    lead: 'Direct selling is a people-driven business. Sustainable growth requires more than enthusiasm. It requires communication, leadership, product knowledge, ethical persuasion, customer trust and the ability to develop independent leaders.',
+    body: 'Our programmes help direct selling organisations build confident, capable and performance-oriented teams.',
+    topics: ['Psychology of direct selling', 'Product storytelling and value communication', 'Relationship-based selling', 'Prospecting and lead generation', 'Opportunity presentation mastery', 'Ethical influence and persuasion', 'Objection handling and follow-up systems', 'Personal branding and social selling', 'Group presentation and audience engagement', 'Leadership development and team duplication', 'Distributor activation and retention', 'Sales confidence and performance mindset'],
+    who: 'Direct selling companies, direct selling leaders, distributors, field sales teams and independent business builders.',
+    cta: 'Build your next generation of direct selling leaders', industry: 'Direct selling',
   },
   {
     slug: 'corporate', nav: 'Corporate', media: 'turbine', name: 'Corporate sales and revenue transformation',
@@ -77,20 +77,20 @@ export const stages = [
   ['Measure and reinforce', 'Make it last.', 'Evaluate learning, track application, identify improvement opportunities and reinforce performance through structured follow-up.'],
 ]
 
-export const solutions = ['Corporate sales kick-offs', 'Annual sales conferences', 'Sales team transformation initiatives', 'New employee sales induction', 'Real estate sales boot camps', 'MLM leadership conventions', 'Distributor and channel partner training', 'Leadership development workshops', 'Sales manager capability development', 'Revenue productivity programmes', 'Motivational and performance workshops', 'Business growth consulting and coaching']
+export const solutions = ['Corporate sales kick-offs', 'Annual sales conferences', 'Sales team transformation initiatives', 'New employee sales induction', 'Real estate sales boot camps', 'Direct selling leadership conventions', 'Distributor and channel partner training', 'Leadership development workshops', 'Sales manager capability development', 'Revenue productivity programmes', 'Motivational and performance workshops', 'Business growth consulting and coaching']
 export const formats = ['In-person corporate workshops', 'Residential and off-site training', 'Office-based sessions', 'Online and virtual programmes', 'Group sales training', 'Leadership retreats', 'Individual coaching', 'Customised long-term engagements']
 
 export const proof = [
-  [18, '+', 'years of real estate training experience'],
+  [20, '+', 'years of experience'],
   [100, '+', 'real estate companies trained'],
   [33340, '', 'participants reached online in 15 days'],
-  [100, '+', 'professionals coached across sectors'],
+  [1, ' Lakh+', 'professionals coached'],
 ]
 export const awards = [['2017', 'UP Icon Award'], ['2021', 'Indian Icon Award'], ['2022', 'International Achievers Award'], ['2025', 'Real Estate Glory Award']]
 export const founderBio = [
   'Every great transformation begins with a different way of looking at things.',
   'Dr. Satya Prakash Gupta, widely known as Nazariya Purush, believes that the right perspective, knowledge and action can transform individuals, businesses and communities.',
-  'With a professional journey spanning more than 18 years in real estate training, sales development and motivational programmes, he has built his identity around empowering people to discover their potential. He is the Founder of Amazing Success Training Institute and Brain Kundali, and the Managing Trustee of Nazariya Purush Foundation.',
+  'With a professional journey spanning more than 20 years in real estate training, sales development and motivational programmes, he has built his identity around empowering people to discover their potential. He is the Founder of Amazing Success Training Institute and Brain Kundali, and the Managing Trustee of Nazariya Purush Foundation.',
 ]
 export const founderMore = [
   'Coaching engagements with professionals across sectors, including IAS, LIC and NTPC professionals, and Amity University students.',

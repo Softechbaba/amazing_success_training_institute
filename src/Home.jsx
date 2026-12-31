@@ -47,13 +47,13 @@ function Hero() {
         <HallFilm />
         <div className="hero-copy">
           <Rise as="h1" now delay={0.15}>We turn sales teams into rainmakers.</Rise>
-          <p>High-ticket sales training for real estate companies, network marketing organisations and corporate teams that want more revenue from every salesperson.</p>
+          <p>High-ticket sales training for real estate companies, direct selling organisations and corporate teams that want more revenue from every salesperson.</p>
           <div className="btns"><Btn href="#contact">Book a sales strategy session</Btn><Btn href="#programmes" kind="ghost">Explore programmes</Btn></div>
         </div>
       </div>
       <div className="hero-facts">
         <a href="#about"><b>Dr. Satya Prakash Gupta</b><span>Founder and CMD, Nazariya Purush</span></a>
-        {[[years, 'years of real estate training'], [companies, 'real estate companies trained'], [people, 'people trained online in 15 days']].map(([[n, plus], t]) => <p key={t}><b>{n.toLocaleString('en-IN')}{plus}</b><span>{t}</span></p>)}
+        {[[years, 'years of experience'], [companies, 'real estate companies trained'], [people, 'people trained online in 15 days']].map(([[n, plus], t]) => <p key={t}><b>{n.toLocaleString('en-IN')}{plus}</b><span>{t}</span></p>)}
       </div>
     </section>
   )
@@ -100,8 +100,8 @@ function Estate() {
 function Network() {
   return (
     <Stage className="network" length={3}>
-      <Frames name="network" focus={[0.5, 0.5]} until={0.88} phone={{ focus: [0.6, 0.5], fit: 1.5, y: 0.86, sky: PHONE_SKY.network }} label="One leader in a red tie branching into a network of leaders, level by level" />
-      <div className="wrap over"><div className="over-t"><Rise>{network.title}</Rise><p>{network.body}</p><Btn href="#network-marketing">See the network marketing programme</Btn></div></div>
+      <Frames name="network" focus={[0.5, 0.5]} until={0.88} phone={{ focus: [0.6, 0.5], fit: 1.5, y: 0.86, sky: PHONE_SKY.network }} label="One leader in a red tie branching into a team of leaders, level by level" />
+      <div className="wrap over"><div className="over-t"><Rise>{network.title}</Rise><p>{network.body}</p><Btn href="#direct-selling">See the direct selling programme</Btn></div></div>
     </Stage>
   )
 }

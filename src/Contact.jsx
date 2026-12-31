@@ -4,14 +4,14 @@ import { Arrow } from './Chrome.jsx'
 import { PHONE, PHONE_LINK, WHATSAPP, EMAIL } from './content.js'
 
 const KEY = 'asti-enquiry'
-const industries = ['Real estate', 'MLM / network marketing', 'Corporate / B2B', 'Individual coaching', 'Other']
+const industries = ['Real estate', 'Direct selling', 'Corporate / B2B', 'Individual coaching', 'Other']
 const sizes = ['Just me', '2 to 10', '11 to 50', '51 to 200', 'More than 200']
-const needs = ['Corporate sales audit', 'Real estate sales workshop', 'MLM leadership convention', 'Rainmaker Development Programme', 'Founder strategy session', 'Something else']
+const needs = ['Corporate sales audit', 'Real estate sales workshop', 'Direct selling leadership convention', 'Rainmaker Development Programme', 'Founder strategy session', 'Something else']
 const blank = { name: '', company: '', role: '', phone: '', email: '', industry: '', size: '', need: '', challenge: '' }
 const labels = { name: 'Name', company: 'Company', role: 'Designation', phone: 'Phone', email: 'Email', industry: 'Industry', size: 'Team size', need: 'Training requirement', challenge: 'Business challenge' }
 
 export default function Contact({ industry }) {
-  const [f, setF] = useState(() => { try { return { ...blank, ...JSON.parse(localStorage.getItem(KEY)) } } catch { return blank } })
+  const [f, setF] = useState(() => { try { const d = { ...blank, ...JSON.parse(localStorage.getItem(KEY)) }; return { ...d, industry: industries.includes(d.industry) ? d.industry : '', need: needs.includes(d.need) ? d.need : '' } } catch { return blank } })
   const [err, setErr] = useState({}), [ready, setReady] = useState(false), [copied, setCopied] = useState('')
   const done = useRef(null)
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(f)) } catch { /* private mode */ } }, [f])

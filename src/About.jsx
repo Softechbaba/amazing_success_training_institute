@@ -6,6 +6,7 @@ import * as C from './content.js'
 const fmt = (n) => Math.round(n).toLocaleString('en-IN')
 function Count({ n, plus }) {
   const ref = useMotion((el) => {
+    if (n < 10) return // too small to count up to
     const o = { v: 0 }, t = el.firstChild
     gsap.to(o, { v: n, duration: 2.2, ease: 'power3.out', onUpdate: () => (t.textContent = fmt(o.v)), scrollTrigger: { trigger: el, start: 'top 90%' } })
   })

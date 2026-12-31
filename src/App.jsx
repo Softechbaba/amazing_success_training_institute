@@ -7,7 +7,9 @@ import Programme from './Programme.jsx'
 import About from './About.jsx'
 import Contact from './Contact.jsx'
 
-const read = () => { try { return decodeURIComponent(location.hash.slice(1)) } catch { return '' } }
+// Links shared before the programme was renamed still open it.
+const OLD = '#network-marketing'
+const read = () => { if (location.hash === OLD) history.replaceState(null, '', '#direct-selling'); try { return decodeURIComponent(location.hash.slice(1)) } catch { return '' } }
 const pageOf = (h) => (h === 'about' || programmes.some((p) => p.slug === h) ? h : 'home')
 
 export default function App() {
