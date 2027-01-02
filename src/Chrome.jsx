@@ -33,7 +33,7 @@ export function Footer() {
         <div><img src="media/asti-logo.png" alt="Amazing Success Training Institute" width="746" height="420" /><p>A Dr. Satya Prakash Gupta initiative.<br />Challenges and problems are the fuel of life.</p></div>
         <div><b>Training</b>{programmes.map((p) => <a key={p.slug} href={'#' + p.slug}>{p.nav}</a>)}<a href="#rainmaker">Rainmaker programme</a></div>
         <div><b>Ecosystem</b>{ecosystem.map(([n, , u]) => <a key={n} href={'https://' + u}>{n}</a>)}</div>
-        <div><b>Contact</b><a href={PHONE_LINK}>{PHONE}</a>{EMAIL && <a href={'mailto:' + EMAIL}>{EMAIL}</a>}<a href="#contact">Enquiry form</a></div>
+        <div><b>Contact</b><a href={PHONE_LINK}>{PHONE}</a>{EMAIL && <a href={'mailto:' + EMAIL}>{EMAIL}</a>}<a href="#contact">Enquiry form</a><a href="#reach">Where we train</a><a href="#gallery">Photos and certificates</a></div>
       </div>
     </footer>
   )

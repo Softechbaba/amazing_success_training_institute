@@ -4,6 +4,9 @@ import Frames, { Loop } from './Frames.jsx'
 import Dots from './Dots.jsx'
 import { Arrow, Btn } from './Chrome.jsx'
 import { Founder } from './About.jsx'
+import Trust from './Trust.jsx'
+import Reach from './Reach.jsx'
+import Gallery from './Gallery.jsx'
 import * as C from './content.js'
 
 // colours the pictures fade into on tall phone screens: [sky, ground]
@@ -215,5 +218,5 @@ export function Reasons() {
 }
 
 export default function Home() {
-  return <><Hero /><Difference /><Index /><Estate /><Network /><Corporate /><Individual /><Science /><Philosophy /><Method /><Rainmaker /><Solutions /><Founder /><Reasons /></>
+  return <><Hero /><Difference /><Index /><Estate /><Network /><Corporate /><Individual /><Science /><Philosophy /><Method /><Rainmaker /><Solutions /><Trust /><Reach /><Founder /><Gallery /><Reasons /></>
 }

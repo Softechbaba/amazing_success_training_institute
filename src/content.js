@@ -4,7 +4,7 @@ export const PHONE = '+91 79052 90464'
 export const PHONE_LINK = 'tel:+917905290464'
 export const WHATSAPP = '917905290464'
 export const EMAIL = '' // add the official email address here and it appears in Contact and the footer
-export const FOUNDER_PHOTO = '' // put the portrait in public/media and write e.g. 'media/founder.jpg'
+export const FOUNDER_PHOTO = 'media/gallery/16.webp' // put the portrait in public/media and write e.g. 'media/founder.jpg'
 
 export const programmes = [
   {
@@ -113,4 +113,41 @@ export const ecosystem = [
   ['Amazing Success Training Institute', 'Corporate training, sales transformation, business growth, leadership development and professional capability building.', 'amazingsuccesstraininginstitute.com'],
   ['Nazariya Purush', 'The personal leadership, motivational speaking, real estate expertise and social impact platform of Dr. Satya Prakash Gupta.', 'nazariapurush.com'],
   ['Brain Kundali', 'Assessment, DMIT information, counselling, child development guidance and personal growth.', 'brainkundali.com'],
+]
+
+// `logo` is a file in public/media/clients. Without one the card shows `short` as text.
+export const clients = [
+  { name: 'Vani Vihar Developers & Construction Pvt. Ltd.', short: 'Vani Vihar', logo: 'media/clients/vani-vihar.png', role: 'Business coaching and growth transformation, FY 2024–25', figure: '10X', unit: 'business growth', grow: [['₹5 Crore', '10%'], ['₹50 Crore', '100%']],
+    text: 'Served as Business Coach, providing strategic business guidance, leadership mentoring and growth-oriented direction. Played a pivotal role in helping the organisation scale its annual business turnover from ₹5 Crore to ₹50 Crore during FY 2024–25.' },
+  { name: 'TIENS Group', short: 'TIENS', logo: 'media/clients/tiens.png', role: 'National-Level Lecturer', figure: '2019', unit: 'recognition',
+    text: 'Recognised as a National-Level Lecturer for a significant contribution to market development, leadership and training initiatives. The recognition reflects involvement in professional training, knowledge sharing and business development within the TIENS Group network.' },
+  { name: 'Dhara World Group of Companies', short: 'Dhara World', logo: 'media/clients/dhara.png', role: 'Leadership development', figure: '300+', unit: 'leaders trained',
+    text: 'Contributed to leadership development, business growth and professional capacity building at a business group with a reported valuation of ₹500 crore+.' },
+  { name: 'Maatrabhoomi Creation Private Limited', short: 'Maatrabhoomi', logo: 'media/clients/maatrabhoomi.jpg', role: 'Mentoring and team building', figure: '250+', unit: 'leaders trained',
+    text: 'Brought experience in leadership development, professional mentoring, team building and business growth to a company with a reported valuation exceeding ₹500 crore.' },
+]
+
+// [file, width, height, caption]: small versions start with t, all in public/media/gallery
+export const gallery = [
+  ['17', 1700, 1131, 'Receiving the Real Estate Glory Award 2025'],
+  ['16', 1319, 1700, 'Dr. Satya Prakash Gupta'],
+  ['04', 1700, 1275, 'With guests at the institute office'],
+  ['03', 1275, 1700, 'Dr. Gupta at his desk in Lucknow'],
+  ['08', 1700, 1275, 'The wall of certificates and recognitions'],
+  ['06', 1275, 1700, 'TIENS Group National Level Lecturer certificate, 2019'],
+  ['01', 1700, 1275, 'Trophies and books at the Nazariya Purush office'],
+  ['09', 1275, 1700, 'National Human Rights Organization certificate of recognition, 2021'],
+  ['15', 1700, 1275, 'Certificates on the Amazing Success wall'],
+  ['19', 1172, 1700, 'Trade mark registration certificate for Nazariya Purush'],
+  ['14', 1700, 1275, 'Certificate of honour, Akhil Bharat Vaicharik Kranti Manch'],
+  ['18', 1072, 1700, 'Copyright registration of the Nazariya statement, 2021'],
+  ['10', 1700, 1275, 'Newspaper report on achievers from Ambedkar Nagar being honoured'],
+  ['07', 1275, 1700, 'Amity University letter of participation, 2016'],
+  ['02', 1700, 1275, 'The Amazing Success Training Institute office'],
+  ['12', 1275, 1700, 'Amity University letter of participation, 2015'],
+  ['13', 1700, 1275, 'Awards at the institute'],
+  ['00', 1408, 1700, 'Registration certificate, Labour Department, Uttar Pradesh'],
+  ['11', 1700, 1275, 'Press coverage and certificates on display'],
+  ['05', 1700, 1275, 'Inside the institute office'],
+  ['20', 1177, 386, 'PAN card of Amazing Success Training Institute'],
 ]
